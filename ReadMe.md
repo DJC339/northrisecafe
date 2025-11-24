@@ -1,13 +1,14 @@
 # North Rise Cafe
 
-Marketing site for North Rise Cafe built with Eleventy and Tailwind CSS. The site includes core pages (home, about, services, contact), menu, gallery, catering forms, and events for announcements.
+Marketing site for North Rise Cafe built with Eleventy and Tailwind CSS. The site includes core pages (home, about, contact), menu, gallery, catering forms, and events for announcements.
 
 ## Features
 - Eleventy 2.x with Nunjucks templates and Markdown events
 - Global metadata (`src/_data/global.json`) feeding page titles, descriptions, and social tags
-- Base layout with header/footer components and canonical Open Graph/Twitter meta
+- Base layout with header/footer components, canonical Open Graph/Twitter meta, and hamburger nav for mobile
 - Tailwind CSS 3 with typography plugin and autoprefixing
 - Netlify-friendly configuration with cache and security headers
+- Netlify forms with honeypot + ReCAPTCHA, plus client-side validation and inline error messaging for contact and catering
 
 ## Project Structure
 ```text
@@ -20,9 +21,9 @@ Marketing site for North Rise Cafe built with Eleventy and Tailwind CSS. The sit
 |-- src/
 |   |-- _data/                # Global metadata + navigation
 |   |-- _includes/            # Layouts, components, partials
-|   |-- assets/               # CSS, JS, images (social share graphic included)
+|   |-- assets/               # CSS, JS, images (social share graphic included; hero uses src/assets/images/NorthRiseCafe.png)
 |   |-- events/               # Markdown events collection
-|   |-- pages/                # Static pages (home, about, services, contact, events listing/archive, 404, robots, sitemap)
+|   |-- pages/                # Static pages (home, about, contact, events listing/archive, menu, order/catering, gallery, 404, robots, sitemap)
 ```
 
 ## Getting Started
@@ -40,3 +41,7 @@ Marketing site for North Rise Cafe built with Eleventy and Tailwind CSS. The sit
 - Netlify build command: `npm run build`
 - Publish directory: `_site`
 - Node version: 18 (set in `netlify.toml`)
+
+## Notes
+- Services page was removed; nav updated accordingly.
+- Hero image source: `src/assets/images/NorthRiseCafe.png` (PNG). Swap to WebP/AVIF for performance if available.

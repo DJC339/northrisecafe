@@ -32,6 +32,7 @@ contentWrapperClass: ""
     data-netlify-recaptcha="true"
     enctype="multipart/form-data"
     class="space-y-8 rounded-2xl border border-espresso/20 bg-white p-6 shadow-xl shadow-espresso/10"
+    aria-live="polite"
   >
     <input type="hidden" name="form-name" value="catering-order" />
     <p class="hidden">
@@ -40,23 +41,28 @@ contentWrapperClass: ""
         <input name="bot-field" />
       </label>
     </p>
+    <p class="sr-only" data-error-summary aria-live="polite"></p>
 
     <div class="grid gap-6 md:grid-cols-2">
       <label class="space-y-2 text-sm text-charcoal">
         <span class="font-semibold text-espresso">Contact name</span>
-        <input required name="contact_name" type="text" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <input required name="contact_name" type="text" aria-describedby="contact_name-error" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <p class="text-xs text-espresso hidden" id="contact_name-error" data-error-for="contact_name"></p>
       </label>
       <label class="space-y-2 text-sm text-charcoal">
         <span class="font-semibold text-espresso">Email</span>
-        <input required name="contact_email" type="email" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <input required name="contact_email" type="email" aria-describedby="contact_email-error" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <p class="text-xs text-espresso hidden" id="contact_email-error" data-error-for="contact_email"></p>
       </label>
       <label class="space-y-2 text-sm text-charcoal">
         <span class="font-semibold text-espresso">Phone</span>
-        <input required name="contact_phone" type="tel" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <input required name="contact_phone" type="tel" aria-describedby="contact_phone-error" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <p class="text-xs text-espresso hidden" id="contact_phone-error" data-error-for="contact_phone"></p>
       </label>
       <label class="space-y-2 text-sm text-charcoal">
         <span class="font-semibold text-espresso">Event date</span>
-        <input required name="event_date" type="date" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <input required name="event_date" type="date" aria-describedby="event_date-error" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <p class="text-xs text-espresso hidden" id="event_date-error" data-error-for="event_date"></p>
       </label>
       <label class="space-y-2 text-sm text-charcoal">
         <span class="font-semibold text-espresso">Event start time</span>
@@ -64,15 +70,18 @@ contentWrapperClass: ""
       </label>
       <label class="space-y-2 text-sm text-charcoal">
         <span class="font-semibold text-espresso">Headcount</span>
-        <input required name="headcount" type="number" min="1" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <input required name="headcount" type="number" min="1" aria-describedby="headcount-error" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <p class="text-xs text-espresso hidden" id="headcount-error" data-error-for="headcount"></p>
       </label>
       <label class="space-y-2 text-sm text-charcoal">
         <span class="font-semibold text-espresso">Venue / postal code</span>
-        <input required name="venue" type="text" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <input required name="venue" type="text" aria-describedby="venue-error" class="w-full rounded-lg border border-espresso/25 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <p class="text-xs text-espresso hidden" id="venue-error" data-error-for="venue"></p>
       </label>
       <label class="space-y-2 text-sm text-charcoal">
         <span class="font-semibold text-espresso">File upload (P.O. or tax-exempt letter)</span>
-        <input name="supporting_file" type="file" accept=".pdf,.jpg,.jpeg,.png" class="w-full rounded-lg border border-dashed border-espresso/30 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <input name="supporting_file" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="supporting_file-error" class="w-full rounded-lg border border-dashed border-espresso/30 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <p class="text-xs text-espresso hidden" id="supporting_file-error" data-error-for="supporting_file"></p>
       </label>
     </div>
 
@@ -128,9 +137,105 @@ contentWrapperClass: ""
   </form>
 </section>
 
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 <script>
   (() => {
-    // Demo mode: PDF generation and submissions are disabled.
+    const form = document.querySelector('form[name="catering-order"]');
+
+    function setError(input, message) {
+      const helper = input.parentElement.querySelector(`[data-error-for="${input.name}"]`);
+      if (helper) {
+        helper.textContent = message;
+        helper.classList.toggle('hidden', !message);
+      }
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+
+    function validate() {
+      if (!form) return true;
+      let hasError = false;
+      let firstInvalid = null;
+      const phonePattern = /^[+()\d\s-]{7,}$/;
+      const summary = form.querySelector('[data-error-summary]');
+
+      const requiredFields = ['contact_name', 'contact_email', 'contact_phone', 'event_date', 'headcount', 'venue'];
+      requiredFields.forEach((fieldName) => {
+        const field = form.elements.namedItem(fieldName);
+        if (field && 'value' in field) {
+          const value = field.value.trim();
+          if (!value) {
+            setError(field, 'This field is required.');
+            if (!firstInvalid) firstInvalid = field;
+            hasError = true;
+          } else {
+            setError(field, '');
+          }
+        }
+      });
+
+      const email = form.elements.namedItem('contact_email');
+      if (email && 'checkValidity' in email && !email.checkValidity()) {
+        setError(email, 'Enter a valid email.');
+        if (!firstInvalid) firstInvalid = email;
+        hasError = true;
+      }
+
+      const phone = form.elements.namedItem('contact_phone');
+      if (phone && 'value' in phone) {
+        if (!phonePattern.test(phone.value.trim())) {
+          setError(phone, 'Enter a phone number we can reach you at.');
+          if (!firstInvalid) firstInvalid = phone;
+          hasError = true;
+        }
+      }
+
+      const headcount = form.elements.namedItem('headcount');
+      if (headcount && 'valueAsNumber' in headcount) {
+        const value = headcount.valueAsNumber;
+        if (Number.isNaN(value) || value < 1) {
+          setError(headcount, 'Headcount must be at least 1.');
+          if (!firstInvalid) firstInvalid = headcount;
+          hasError = true;
+        }
+      }
+
+      const fileInput = form.elements.namedItem('supporting_file');
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        const allowed = ['application/pdf', 'image/jpeg', 'image/png'];
+        const maxSize = 5 * 1024 * 1024;
+        if (!allowed.includes(file.type)) {
+          setError(fileInput, 'Use PDF, JPG, or PNG.');
+          if (!firstInvalid) firstInvalid = fileInput;
+          hasError = true;
+        } else if (file.size > maxSize) {
+          setError(fileInput, 'File must be under 5MB.');
+          if (!firstInvalid) firstInvalid = fileInput;
+          hasError = true;
+        } else {
+          setError(fileInput, '');
+        }
+      } else if (fileInput) {
+        setError(fileInput, '');
+      }
+
+      if (summary) {
+        summary.textContent = hasError ? 'Please fix the highlighted fields.' : '';
+      }
+      if (firstInvalid) {
+        firstInvalid.focus();
+      }
+      return !hasError;
+    }
+
+    if (form) {
+      form.addEventListener('submit', (event) => {
+        if (!validate()) {
+          event.preventDefault();
+        }
+      });
+      form.querySelectorAll('input, textarea').forEach((field) => {
+        field.addEventListener('input', () => setError(field, ''));
+      });
+    }
   })();
 </script>

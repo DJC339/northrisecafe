@@ -1219,6 +1219,18 @@ h1,
   --tw-ring-color: rgb(75 46 43 / var(--tw-ring-opacity));
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 .pointer-events-none {
   pointer-events: none;
 }
@@ -2045,9 +2057,22 @@ h1,
   background-color: rgb(75 46 43 / 0.9);
 }
 
+.hover\:bg-butter\/70:hover {
+  background-color: rgb(245 211 125 / 0.7);
+}
+
 .hover\:text-espresso:hover {
   --tw-text-opacity: 1;
   color: rgb(75 46 43 / var(--tw-text-opacity));
+}
+
+.hover\:text-cream:hover {
+  --tw-text-opacity: 1;
+  color: rgb(250 246 240 / var(--tw-text-opacity));
+}
+
+.hover\:text-cream\/80:hover {
+  color: rgb(250 246 240 / 0.8);
 }
 
 .focus\:border-espresso:focus {
@@ -2102,6 +2127,14 @@ h1,
 }
 
 @media (min-width: 768px) {
+  .md\:flex {
+    display: flex;
+  }
+
+  .md\:hidden {
+    display: none;
+  }
+
   .md\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2122,12 +2155,20 @@ h1,
     flex-direction: row;
   }
 
+  .md\:flex-wrap {
+    flex-wrap: wrap;
+  }
+
   .md\:items-center {
     align-items: center;
   }
 
   .md\:justify-between {
     justify-content: space-between;
+  }
+
+  .md\:gap-4 {
+    gap: 1rem;
   }
 }
 
