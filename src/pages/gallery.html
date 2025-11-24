@@ -16,7 +16,7 @@ contentWrapperClass: ""
     {% for item in gallery %}
       <button
         type="button"
-        class="group mb-4 block w-full overflow-hidden rounded-2xl border border-espresso/20 bg-cream shadow-lg shadow-espresso/10 transition hover:-translate-y-1 hover:border-espresso/40"
+        class="mb-4 block w-full overflow-hidden rounded-2xl border border-espresso/20 bg-cream shadow-lg shadow-espresso/10"
         data-gallery-item
         data-index="{{ loop.index0 }}"
       >
@@ -29,7 +29,7 @@ contentWrapperClass: ""
           height="800"
           loading="lazy"
           decoding="async"
-          class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          class="h-full w-full object-cover"
         />
       </button>
     {% endfor %}

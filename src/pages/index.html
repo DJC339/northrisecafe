@@ -21,7 +21,13 @@ contentWrapperClass: ""
     </div>
     <div class="relative">
       <div class="overflow-hidden rounded-3xl border border-espresso/30 bg-gradient-to-br from-espresso via-sage to-butter">
-        <div class="flex h-full min-h-[280px] items-center justify-center bg-cream/10 text-center text-xl font-semibold text-cream mix-blend-overlay">Photo placeholder</div>
+        <img
+          src="/assets/images/NorthRiseCafe.png"
+          alt="North Rise Cafe interior and bar"
+          class="h-full w-full min-h-[280px] object-cover"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </div>
   </div>
@@ -38,7 +44,7 @@ contentWrapperClass: ""
         { title: "Community event", copy: "Open mic every Thursday with house piano and PA." }
       ] %}
       {% for item in highlights %}
-        <div class="rounded-2xl border border-espresso/15 bg-white p-5 shadow-lg shadow-espresso/10 transition hover:-translate-y-0.5 hover:border-espresso/30">
+        <div class="rounded-2xl border border-espresso/15 bg-white p-5 shadow-lg shadow-espresso/10">
           <p class="text-sm uppercase tracking-[0.2em] text-charcoal/60">{{ item.title }}</p>
           <p class="mt-2 text-base text-charcoal/80">{{ item.copy }}</p>
         </div>
@@ -64,33 +70,6 @@ contentWrapperClass: ""
   </div>
 
   <div class="space-y-4">
-    <div class="flex items-center justify-between">
-      <h2 class="font-heading text-2xl font-semibold text-espresso">Upcoming events</h2>
-      <a class="text-sm font-semibold text-espresso underline underline-offset-4" href="/events/">See all events</a>
-    </div>
-    {% set upcoming = collections.eventsUpcoming | slice(0, 2) %}
-    {% if upcoming and upcoming.length %}
-      <div class="grid gap-4 md:grid-cols-2">
-        {% for event in upcoming %}
-          <article class="rounded-2xl border border-espresso/15 bg-white p-5 shadow-lg shadow-espresso/10">
-            <div class="flex items-start gap-4">
-              <div class="flex flex-col items-center rounded-xl border border-espresso/25 bg-butter/60 px-3 py-2 text-center text-sm font-semibold text-espresso">
-                <span class="uppercase text-xs text-espresso/70">{{ event.date | date('en-US', { month: 'short' }) }}</span>
-                <span class="text-2xl">{{ event.date | date('en-US', { day: '2-digit' }) }}</span>
-              </div>
-              <div class="space-y-1">
-                <h3 class="text-lg font-semibold text-espresso">{{ event.data.title }}</h3>
-                <p class="text-sm text-charcoal/80">{{ event.data.description }}</p>
-                <p class="text-xs text-charcoal/70">{{ event.date | date('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' }) }}{% if event.data.location %} - {{ event.data.location }}{% endif %}</p>
-                <a class="text-sm font-semibold text-espresso/60 underline underline-offset-4 opacity-60 pointer-events-none" aria-disabled="true">Add to Calendar (demo)</a>
-              </div>
-            </div>
-          </article>
-        {% endfor %}
-      </div>
-    {% else %}
-      <p class="text-charcoal/70">No upcoming events yet. Check back soon.</p>
-    {% endif %}
   </div>
 
   <div class="rounded-3xl border border-espresso/20 bg-cream p-8 shadow-xl shadow-espresso/10">
