@@ -8,8 +8,7 @@
   </defs>
   <rect width="1200" height="630" fill="url(#g)"/>
   <g fill="#e5e7eb">
-    <text x="50%" y="48%" text-anchor="middle" font-family="system-ui,Segoe UI,Roboto,Helvetica,Arial" font-size="72" font-weight="700">11ty Modular Template</text>
-    <text x="50%" y="60%" text-anchor="middle" font-family="system-ui,Segoe UI,Roboto,Helvetica,Arial" font-size="28" opacity="0.9">Starter placeholder image (1200×630)</text>
+    <text x="50%" y="48%" text-anchor="middle" font-family="system-ui,Segoe UI,Roboto,Helvetica,Arial" font-size="72" font-weight="700">North Rise Cafe</text>
+    <text x="50%" y="60%" text-anchor="middle" font-family="system-ui,Segoe UI,Roboto,Helvetica,Arial" font-size="28" opacity="0.9">Starter placeholder image (1200x630)</text>
   </g>
 </svg>
-

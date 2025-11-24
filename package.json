@@ -1,8 +1,8 @@
 {
-  "name": "11ty-modular-template",
+  "name": "north-rise-cafe",
   "version": "0.1.0",
   "private": true,
-  "description": "Modular Eleventy starter with layouts, components, and assets.",
+  "description": "Marketing site for North Rise Cafe built with Eleventy and Tailwind CSS.",
   "scripts": {
     "start": "npm run dev",
     "dev": "concurrently \"npm:dev:eleventy\" \"npm:dev:css\"",

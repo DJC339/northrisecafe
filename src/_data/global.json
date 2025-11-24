@@ -1,11 +1,11 @@
 {
   "site": {
-    "title": "11ty Modular Template",
-    "description": "A clean Eleventy starter with layouts, components, and organized assets.",
-    "author": "Your Name",
-    "url": "https://example.com",
+    "title": "North Rise Cafe",
+    "description": "Neighborhood coffee bar serving small-batch espresso, pour overs, and fresh pastries.",
+    "author": "North Rise Cafe",
+    "url": "https://northrisecafe.com",
     "language": "en",
-    "twitter": "@yourhandle",
-    "image": "/assets/images/social-share.jpg"
+    "twitter": "@northrisecafe",
+    "image": "/assets/images/social-share.svg"
   }
 }
