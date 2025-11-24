@@ -57,10 +57,21 @@ contentWrapperClass: ""
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="text-xs text-charcoal/70">We reply within one business day. You will also get a confirmation email from Netlify Forms.</p>
-      <button type="submit" class="inline-flex items-center justify-center rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-espresso/90 shadow-lg shadow-espresso/20">
-        Send message
+      <p class="text-xs text-charcoal/70">Demo mode: submissions are disabled, but you can preview the thank-you page.</p>
+      <button id="contact-demo-submit" type="button" class="inline-flex items-center justify-center rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-espresso/90 shadow-lg shadow-espresso/20">
+        Preview thank you
       </button>
     </div>
   </form>
 </section>
+
+<script>
+  (() => {
+    const button = document.getElementById('contact-demo-submit');
+    if (!button) return;
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.location.href = '/contact/thanks/';
+    });
+  })();
+</script>

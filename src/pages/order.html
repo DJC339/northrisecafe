@@ -120,9 +120,9 @@ contentWrapperClass: ""
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="text-xs text-charcoal/70">We will confirm by email and set up payment. This form also emails the cafe team.</p>
-      <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-espresso/90 shadow-lg shadow-espresso/20">
-        Submit catering request
+      <p class="text-xs text-charcoal/70">Demo mode: submissions are disabled here, and PDF download is disabled for this portfolio.</p>
+      <button id="order-demo-submit" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-espresso/40 px-5 py-3 text-sm font-semibold text-cream/80 opacity-60 pointer-events-none">
+        Download PDF (disabled)
       </button>
     </div>
   </form>
@@ -131,47 +131,6 @@ contentWrapperClass: ""
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 <script>
   (() => {
-    const form = document.querySelector('form[name="catering-order"]');
-    if (!form) return;
-
-    form.addEventListener('submit', () => {
-      if (!window.jspdf || !window.jspdf.jsPDF) return;
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-      const data = new FormData(form);
-
-      const menuLines = [];
-      form.querySelectorAll('[data-menu-item]').forEach((item) => {
-        const checkbox = item.querySelector('input[type="checkbox"]');
-        const qtyInput = item.querySelector('input[type="number"]');
-        if (!checkbox || !qtyInput) return;
-        const checked = checkbox.checked;
-        const qty = qtyInput.value || "0";
-        if (checked || Number(qty) > 0) {
-          menuLines.push(`${checkbox.value} (Qty: ${qty})`);
-        }
-      });
-
-      const lines = [
-        'North Rise Cafe Catering',
-        '',
-        `Contact: ${data.get('contact_name') || ''}`,
-        `Email: ${data.get('contact_email') || ''}`,
-        `Phone: ${data.get('contact_phone') || ''}`,
-        `Event date: ${data.get('event_date') || ''} ${data.get('event_time') || ''}`,
-        `Headcount: ${data.get('headcount') || ''}`,
-        `Venue / postal: ${data.get('venue') || ''}`,
-        '',
-        'Menu picks:',
-        ...(menuLines.length ? menuLines : ['(none selected)']),
-        '',
-        'Special requests:',
-        data.get('special_requests') || '(none)'
-      ];
-
-      doc.setFontSize(14);
-      doc.text(lines, 14, 20);
-      doc.save('North-Rise-Catering.pdf');
-    });
+    // Demo mode: PDF generation and submissions are disabled.
   })();
 </script>

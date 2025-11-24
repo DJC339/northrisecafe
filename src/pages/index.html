@@ -12,7 +12,7 @@ contentWrapperClass: ""
         Open today until 6:00 PM
       </div>
       <p class="text-sm uppercase tracking-[0.35em] text-charcoal/70">North Rise Cafe</p>
-      <h1 class="font-heading text-4xl font-semibold text-espresso leading-tight">Locally roasted. Neighborly served.</h1>
+      <h1 class="font-heading text-4xl font-semibold text-espresso leading-tight">Locally roasted. Neighbourly served.</h1>
       <p class="text-lg text-charcoal/80">North Rise is a warm corner cafe focusing on single-origin coffee, seasonal pastries, and community events. Weekly open-mic and weekend brunch reservations available.</p>
       <div class="flex flex-wrap gap-3">
         <a class="inline-flex items-center justify-center rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-espresso/90 shadow-lg shadow-espresso/20" href="/menu/">View Menu</a>
@@ -82,7 +82,7 @@ contentWrapperClass: ""
                 <h3 class="text-lg font-semibold text-espresso">{{ event.data.title }}</h3>
                 <p class="text-sm text-charcoal/80">{{ event.data.description }}</p>
                 <p class="text-xs text-charcoal/70">{{ event.date | date('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' }) }}{% if event.data.location %} - {{ event.data.location }}{% endif %}</p>
-                <a class="text-sm font-semibold text-espresso underline underline-offset-4" href="{{ event | gcalLink }}" target="_blank" rel="noopener noreferrer">Add to Calendar</a>
+                <a class="text-sm font-semibold text-espresso/60 underline underline-offset-4 opacity-60 pointer-events-none" aria-disabled="true">Add to Calendar (demo)</a>
               </div>
             </div>
           </article>
@@ -94,12 +94,12 @@ contentWrapperClass: ""
   </div>
 
   <div class="rounded-3xl border border-espresso/20 bg-cream p-8 shadow-xl shadow-espresso/10">
-    <h2 class="font-heading text-2xl font-semibold text-espresso">What neighbors are saying</h2>
+    <h2 class="font-heading text-2xl font-semibold text-espresso">What neighbours are saying</h2>
     <div class="mt-6 grid gap-4 md:grid-cols-3">
       {% set reviews = [
-        { quote: "Best espresso in the neighborhood. The baristas remember your name and your order.", name: "Jordan M." },
+        { quote: "Best espresso in the neighbourhood. The baristas remember your name and your order.", name: "Jordan M." },
         { quote: "Weekend pastries are unreal. Get the almond croissant before noon.", name: "Priya S." },
-        { quote: "Love the open mic nights—great vibes and tasty drinks without the rush.", name: "Devon K." }
+        { quote: "Love the open mic nights-great vibes and tasty drinks without the rush.", name: "Devon K." }
       ] %}
       {% for review in reviews %}
         <div class="rounded-2xl border border-espresso/15 bg-white p-5 shadow-lg shadow-espresso/10">
