@@ -132,6 +132,52 @@ module.exports = function (eleventyConfig) {
     return content;
   });
 
+  eleventyConfig.addCollection("eventsAll", (collectionApi) => {
+    return collectionApi
+      .getFilteredByGlob("src/events/*.md")
+      .filter((item) => item.date instanceof Date && !isNaN(item.date))
+      .sort((a, b) => a.date - b.date);
+  });
+
+  eleventyConfig.addCollection("eventsUpcoming", (collectionApi) => {
+    const now = new Date();
+    return collectionApi
+      .getFilteredByGlob("src/events/*.md")
+      .filter((item) => item.date instanceof Date && !isNaN(item.date) && item.date >= now)
+      .sort((a, b) => a.date - b.date);
+  });
+
+  eleventyConfig.addCollection("eventsPast", (collectionApi) => {
+    const now = new Date();
+    return collectionApi
+      .getFilteredByGlob("src/events/*.md")
+      .filter((item) => item.date instanceof Date && !isNaN(item.date) && item.date < now)
+      .sort((a, b) => b.date - a.date);
+  });
+
+  eleventyConfig.addFilter("gcalLink", (event) => {
+    if (!event) return "";
+    const data = event.data || {};
+    const start = formatGoogleDate(event.date);
+    const endSource =
+      data.end && coerceDate(data.end)
+        ? data.end
+        : event.date instanceof Date && !isNaN(event.date)
+        ? new Date(event.date.getTime() + 60 * 60 * 1000)
+        : null;
+    const end = formatGoogleDate(endSource);
+
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: data.title || "",
+      dates: start && end ? `${start}/${end}` : "",
+      details: data.description || "",
+      location: data.location || "",
+    });
+
+    return `https://www.google.com/calendar/render?${params.toString()}`;
+  });
+
   return {
     templateFormats: ["md", "html"],
     markdownTemplateEngine: "njk",
@@ -145,6 +191,12 @@ module.exports = function (eleventyConfig) {
     }
   };
 };
+
+function formatGoogleDate(value) {
+  const d = coerceDate(value);
+  if (!d) return "";
+  return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+}
 
 function coerceDate(rawValue) {
   if (rawValue === undefined || rawValue === null || rawValue === "" || rawValue === "now") {

@@ -10,15 +10,14 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ["Inter", ...defaultTheme.fontFamily.sans],
+        heading: ["Fraunces", ...defaultTheme.fontFamily.serif],
       },
       colors: {
-        surface: {
-          DEFAULT: "#0b0c10",
-          100: "#111827",
-        },
-        accent: {
-          DEFAULT: "#3b82f6",
-        },
+        espresso: "#4B2E2B",
+        butter: "#F5D37D",
+        sage: "#94A187",
+        cream: "#FAF6F0",
+        charcoal: "#1F1F1F",
       },
     },
   },

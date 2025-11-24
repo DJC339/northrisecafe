@@ -1,0 +1,57 @@
+---
+layout: layouts/base.html
+title: Events Archive
+permalink: "/events/archive/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+contentWrapperClass: ""
+pagination:
+  data: collections.eventsPast
+  size: 8
+  alias: pastEvents
+---
+
+<section class="mx-auto w-full max-w-4xl space-y-8">
+  <div class="space-y-2">
+    <p class="text-xs uppercase tracking-[0.3em] text-charcoal/60">Archive</p>
+    <h1 class="font-heading text-3xl font-semibold text-espresso">Past events</h1>
+    <p class="text-charcoal/80">Highlights from the last seasons. We keep these to inspire future programming.</p>
+  </div>
+
+  {% if pastEvents and pastEvents.length %}
+    <div class="divide-y divide-espresso/15 rounded-2xl border border-espresso/20 bg-white/80">
+      {% for event in pastEvents %}
+        <article class="grid gap-3 px-5 py-4 md:grid-cols-[120px_1fr]">
+          <div class="flex flex-col items-start text-sm font-semibold text-espresso">
+            <span class="uppercase text-xs text-espresso/70">{{ event.date | date('en-US', { month: 'short' }) }}</span>
+            <span class="text-2xl">{{ event.date | date('en-US', { day: '2-digit' }) }}</span>
+            <span class="text-xs text-charcoal/70">{{ event.date | date('en-US', { year: 'numeric' }) }}</span>
+          </div>
+          <div class="space-y-1">
+            <h2 class="text-lg font-semibold text-espresso">{{ event.data.title }}</h2>
+            <p class="text-sm text-charcoal/80">{{ event.data.description }}</p>
+            <p class="text-xs text-charcoal/70">{{ event.date | date('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' }) }}{% if event.data.location %} - {{ event.data.location }}{% endif %}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if pagination.href.previous or pagination.href.next %}
+      <nav class="flex items-center justify-between text-sm text-charcoal/80">
+        {% if pagination.href.previous %}
+          <a class="rounded-full border border-espresso/25 px-3 py-2 transition hover:border-espresso" href="{{ pagination.href.previous }}">Previous</a>
+        {% else %}
+          <span></span>
+        {% endif %}
+        <span>Page {{ pagination.pageNumber + 1 }}</span>
+        {% if pagination.href.next %}
+          <a class="rounded-full border border-espresso/25 px-3 py-2 transition hover:border-espresso" href="{{ pagination.href.next }}">Next</a>
+        {% else %}
+          <span></span>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <p class="text-charcoal/70">No archived events yet.</p>
+  {% endif %}
+
+  <a class="inline-flex items-center gap-2 text-sm font-semibold text-espresso underline underline-offset-4" href="/events/">Back to upcoming events</a>
+</section>

@@ -3,19 +3,19 @@
   <head>
     {% include "components/basehead.html" %}
   </head>
-  <body class="bg-slate-950 text-slate-100 font-sans antialiased">
+  <body class="bg-cream text-charcoal font-sans antialiased">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="flex min-h-screen flex-col">
-    <header class="border-b border-slate-800 bg-slate-900/40 backdrop-blur-sm">
+    <header class="border-b border-espresso/20 bg-cream/90 backdrop-blur-sm">
       {% include "components/header.html" %}
     </header>
 
     {% if contentWrapperClass is defined %}
       {% set wrapperClass = contentWrapperClass %}
     {% else %}
-      {% set wrapperClass = "prose prose-invert prose-headings:tracking-tight prose-a:text-sky-400 prose-blockquote:text-slate-200 prose-strong:text-white" %}
+      {% set wrapperClass = "prose prose-slate prose-headings:font-heading prose-a:text-espresso prose-strong:text-espresso" %}
     {% endif %}
-    <main id="main-content" class="mx-auto flex-1 w-full max-w-3xl px-6 py-10">
+    <main id="main-content" class="mx-auto flex-1 w-full max-w-6xl px-6 py-10">
       {% if wrapperClass %}
         <div class="{{ wrapperClass }}">
           {{ content | safe }}
@@ -25,7 +25,7 @@
       {% endif %}
     </main>
 
-    <footer class="border-t border-slate-800 px-6 py-8">
+    <footer class="border-t border-espresso/20 bg-cream px-6 py-8">
       {% include "components/footer.html" %}
     </footer>
     </div>

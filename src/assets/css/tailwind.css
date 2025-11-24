@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
@@ -12,31 +12,38 @@
   }
 
   body {
-    @apply min-h-screen bg-slate-950 text-slate-100 font-sans leading-relaxed antialiased;
+    @apply min-h-screen bg-cream text-charcoal font-sans leading-relaxed antialiased;
   }
 
   a {
-    @apply text-sky-400 transition-colors duration-150;
+    @apply text-espresso transition-colors duration-150;
   }
 
   a:hover {
-    @apply text-sky-300;
+    @apply text-espresso;
   }
 
   a:focus-visible,
   button:focus-visible {
-    @apply outline-none ring-2 ring-offset-2 ring-offset-slate-900 ring-sky-400;
+    @apply outline-none ring-2 ring-offset-2 ring-offset-cream ring-espresso;
   }
 
   a,
   button {
     min-height: 44px;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-espresso;
+  }
 }
 
 @layer components {
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:px-4 focus:py-2 focus:bg-slate-900 focus:text-white focus:rounded-md focus:ring-2 focus:ring-sky-400;
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:px-4 focus:py-2 focus:bg-butter focus:text-espresso focus:rounded-md focus:ring-2 focus:ring-espresso;
   }
 }
 

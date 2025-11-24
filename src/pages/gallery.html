@@ -1,0 +1,122 @@
+---
+layout: layouts/base.html
+title: Gallery
+permalink: /gallery/
+contentWrapperClass: ""
+---
+
+<section class="mx-auto w-full max-w-6xl space-y-10">
+  <div class="space-y-3">
+    <p class="text-xs uppercase tracking-[0.3em] text-charcoal/60">Gallery</p>
+    <h1 class="font-heading text-3xl font-semibold text-espresso">Moments from the bar and bakery</h1>
+    <p class="max-w-3xl text-charcoal/80">WebP placeholders for beans, drinks, pastry cases, and the team. Replace with your photos and keep the alt text descriptive for accessibility.</p>
+  </div>
+
+  <div class="columns-1 sm:columns-2 lg:columns-3 gap-4" aria-label="Cafe gallery">
+    {% for item in gallery %}
+      <button
+        type="button"
+        class="group mb-4 block w-full overflow-hidden rounded-2xl border border-espresso/20 bg-cream shadow-lg shadow-espresso/10 transition hover:-translate-y-1 hover:border-espresso/40"
+        data-gallery-item
+        data-index="{{ loop.index0 }}"
+      >
+        <img
+          src="{{ item.src }}"
+          srcset="{{ item.src }} 1200w"
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          alt="{{ item.alt }}"
+          width="1200"
+          height="800"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+        />
+      </button>
+    {% endfor %}
+  </div>
+</section>
+
+<div
+  id="lightbox"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/80 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Gallery image"
+>
+  <button id="lightbox-close" class="absolute right-6 top-6 rounded-full border border-espresso bg-cream px-3 py-2 text-sm font-semibold text-espresso shadow transition hover:-translate-y-0.5 hover:bg-butter/80">Close</button>
+  <button id="lightbox-prev" class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-espresso bg-cream px-3 py-2 text-sm font-semibold text-espresso shadow transition hover:-translate-y-0.5 hover:bg-butter/80">Prev</button>
+  <button id="lightbox-next" class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-espresso bg-cream px-3 py-2 text-sm font-semibold text-espresso shadow transition hover:-translate-y-0.5 hover:bg-butter/80">Next</button>
+  <figure class="max-h-[90vh] max-w-5xl px-6">
+    <img id="lightbox-image" src="" alt="" class="mx-auto max-h-[80vh] w-full rounded-2xl object-contain shadow-2xl" />
+    <figcaption id="lightbox-caption" class="mt-3 text-center text-sm text-cream"></figcaption>
+  </figure>
+</div>
+
+<script>
+  (() => {
+    const items = Array.from(document.querySelectorAll('[data-gallery-item]'));
+    const lightbox = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-image');
+    const caption = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+
+    let current = 0;
+
+    function open(index) {
+      current = index;
+      const target = items[current]?.querySelector('img');
+      if (!target) return;
+      img.src = target.src;
+      img.alt = target.alt || '';
+      caption.textContent = target.alt || '';
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function close() {
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+      img.src = '';
+    }
+
+    function next() {
+      const nextIndex = (current + 1) % items.length;
+      open(nextIndex);
+    }
+
+    function prev() {
+      const prevIndex = (current - 1 + items.length) % items.length;
+      open(prevIndex);
+    }
+
+    items.forEach((button, index) => {
+      button.addEventListener('click', () => open(index));
+      button.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open(index);
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', close);
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        close();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'ArrowRight') next();
+      if (event.key === 'ArrowLeft') prev();
+    });
+  })();
+</script>

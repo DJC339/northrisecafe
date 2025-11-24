@@ -1,6 +1,38 @@
-<div class="flex flex-col gap-4 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
-  <div>
-    <small class="text-xs font-medium uppercase tracking-wide text-slate-500">&copy; {{ (site and site.title) or "Site" }}</small>
+<div class="grid gap-6 md:grid-cols-4 text-sm text-charcoal">
+  <div class="space-y-2">
+    <p class="text-xs uppercase tracking-[0.25em] text-charcoal/70">Hours</p>
+    <p class="text-sm font-semibold text-espresso">Mon-Fri: 7a - 6p</p>
+    <p class="text-sm font-semibold text-espresso">Sat-Sun: 8a - 4p</p>
   </div>
-  {% include "partials/social-links.html" %}
+  <div class="space-y-2">
+    <p class="text-xs uppercase tracking-[0.25em] text-charcoal/70">Visit</p>
+    <p class="text-sm font-semibold text-espresso">123 Roaster Lane</p>
+    <p class="text-sm text-charcoal/80">North Rise, NY 10001</p>
+  </div>
+  <div class="space-y-2">
+    <p class="text-xs uppercase tracking-[0.25em] text-charcoal/70">Quick links</p>
+    <div class="flex flex-col gap-1">
+      <a class="hover:text-espresso" href="/menu/">Menu</a>
+      <a class="hover:text-espresso" href="/order/">Order Catering</a>
+      <a class="hover:text-espresso" href="/events/">Events</a>
+      <a class="hover:text-espresso" href="/contact/">Contact</a>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="text-xs uppercase tracking-[0.25em] text-charcoal/70">Instagram</p>
+    <div class="flex gap-2">
+      {% for _ in [1,2,3,4] %}
+        <div class="h-14 w-14 rounded-lg bg-butter/60"></div>
+      {% endfor %}
+    </div>
+    <a class="inline-flex text-xs font-semibold text-espresso underline underline-offset-4" href="#">View feed</a>
+  </div>
+</div>
+<div class="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-charcoal/70">
+  <small class="font-medium uppercase tracking-wide text-charcoal/80">&copy; {{ (site and site.title) or "Site" }}</small>
+  <div class="flex flex-wrap gap-4">
+    <a class="hover:text-espresso" href="#">Instagram</a>
+    <a class="hover:text-espresso" href="#">Facebook</a>
+    <a class="hover:text-espresso" href="#">Email</a>
+  </div>
 </div>
