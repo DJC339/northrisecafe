@@ -1,13 +1,22 @@
----
+﻿---
 layout: layouts/base.html
 title: Page Not Found
 permalink: /404.html
 eleventyExcludeFromCollections: true
 noindex: true
+contentWrapperClass: ""
 ---
 
-<h1>Page not found</h1>
-<p>The page you're looking for doesn't exist or was moved.</p>
-<p>
-  <a href="/">Back to homepage</a>
-</p>
+<section class="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl bg-white/80 p-8 text-center shadow-lg shadow-espresso/10">
+  <span class="text-xs uppercase tracking-[0.3em] text-charcoal/60">Error 404</span>
+  <h1 class="font-heading text-3xl font-semibold text-espresso md:text-4xl">We can't find that page</h1>
+  <p class="max-w-2xl text-base text-charcoal/80">The page you're looking for doesn't exist or was moved.</p>
+  <div class="flex flex-wrap justify-center gap-3">
+    <a
+      class="inline-flex items-center justify-center rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-espresso/90 shadow-lg shadow-espresso/20"
+      href="/"
+    >
+      Return home
+    </a>
+  </div>
+</section>
