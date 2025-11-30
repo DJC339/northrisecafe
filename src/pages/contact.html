@@ -152,7 +152,8 @@ contentWrapperClass: ""
       button.addEventListener('click', (event) => {
         event.preventDefault();
         const thanksPath = form?.getAttribute('action') || './thanks/';
-        const destination = new URL(thanksPath, window.location.href);
+        const baseHref = window.location.href.endsWith('/') ? window.location.href : `${window.location.href}/`;
+        const destination = new URL(thanksPath, baseHref);
         window.location.href = destination.toString();
       });
     }
