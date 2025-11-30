@@ -10,7 +10,7 @@
       aria-label="Toggle navigation"
     >
       <span data-nav-label>Menu</span>
-      <span aria-hidden="true" data-nav-icon>&#9776;</span>
+      <span aria-hidden="true" data-nav-icon>☰</span>
     </button>
   </div>
   <ul
@@ -38,15 +38,45 @@
     const label = toggle ? toggle.querySelector('[data-nav-label]') : null;
     const icon = toggle ? toggle.querySelector('[data-nav-icon]') : null;
     if (!toggle || !menu) return;
+    const navLinks = Array.from(menu.querySelectorAll('a'));
+
     function updateState(isExpanded) {
       toggle.setAttribute('aria-expanded', String(isExpanded));
+      menu.setAttribute('aria-hidden', String(!isExpanded));
       if (label) label.textContent = isExpanded ? 'Close' : 'Menu';
-      if (icon) icon.innerHTML = isExpanded ? '&#10005;' : '&#9776;';
-      toggle.setAttribute('aria-label', isExpanded ? 'Close navigation' : 'Open navigation');
+      if (icon) icon.textContent = isExpanded ? '✕' : '☰';
     }
+
+    function openMenu() {
+      menu.classList.remove('hidden');
+      menu.classList.add('flex');
+      updateState(true);
+    }
+
+    function closeMenu() {
+      menu.classList.add('hidden');
+      menu.classList.remove('flex');
+      updateState(false);
+    }
+
     toggle.addEventListener('click', () => {
-      const isHidden = menu.classList.toggle('hidden');
-      updateState(!isHidden);
+      const isOpen = !menu.classList.contains('hidden');
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+        if (toggle && typeof toggle.focus === 'function') toggle.focus();
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => closeMenu());
     });
   })();
 </script>
