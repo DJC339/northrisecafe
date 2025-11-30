@@ -80,7 +80,7 @@ contentWrapperClass: ""
       </label>
       <label class="space-y-2 text-sm text-charcoal">
         <span class="font-semibold text-espresso">File upload (P.O. or tax-exempt letter)</span>
-        <input name="supporting_file" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="supporting_file-error" class="w-full rounded-lg border border-dashed border-espresso/30 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
+        <input name="supporting_file" type="file" disabled aria-disabled="true" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="supporting_file-error" class="w-full rounded-lg border border-dashed border-espresso/30 bg-cream px-3 py-2 text-charcoal focus:border-espresso focus:outline-none" />
         <p class="text-xs text-espresso hidden" id="supporting_file-error" data-error-for="supporting_file"></p>
       </label>
     </div>
@@ -131,7 +131,7 @@ contentWrapperClass: ""
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="text-xs text-charcoal/70">Demo mode: submissions are disabled here, and PDF download is disabled for this portfolio.</p>
       <button id="order-demo-submit" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-espresso/40 px-5 py-3 text-sm font-semibold text-cream/80 opacity-60 pointer-events-none">
-        Download PDF (disabled)
+        Submit (disabled)
       </button>
     </div>
   </form>
@@ -239,3 +239,4 @@ contentWrapperClass: ""
     }
   })();
 </script>
+
