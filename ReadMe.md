@@ -41,6 +41,7 @@ Marketing site for North Rise Cafe built with Eleventy and Tailwind CSS. The sit
 - Netlify build command: `npm run build`
 - Publish directory: `_site`
 - Node version: 18 (set in `netlify.toml`)
+- When forcing a redeploy (e.g., to drop stale build artifacts), push a small doc change like this README update and let Netlify rebuild from Git.
 
 ## Notes
 - Services page was removed; nav updated accordingly.
