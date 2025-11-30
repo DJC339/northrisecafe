@@ -19,7 +19,7 @@ contentWrapperClass: ""
   <form
     name="contact"
     method="POST"
-    action="/contact/thanks/"
+    action="./thanks/"
     data-netlify="true"
     netlify-honeypot="bot-field"
     data-netlify-recaptcha="true"
@@ -151,7 +151,9 @@ contentWrapperClass: ""
     if (button) {
       button.addEventListener('click', (event) => {
         event.preventDefault();
-        window.location.href = '/contact/thanks/';
+        const thanksPath = form?.getAttribute('action') || './thanks/';
+        const destination = new URL(thanksPath, window.location.href);
+        window.location.href = destination.toString();
       });
     }
   })();
