@@ -10,7 +10,7 @@
       aria-label="Toggle navigation"
     >
       <span data-nav-label>Menu</span>
-      <span aria-hidden="true" data-nav-icon>☰</span>
+      <span aria-hidden="true" data-nav-icon>&#9776;</span>
     </button>
   </div>
   <ul
@@ -35,13 +35,13 @@
   (() => {
     const toggle = document.getElementById('nav-toggle');
     const menu = document.getElementById('site-nav');
-    const label = toggle?.querySelector('[data-nav-label]');
-    const icon = toggle?.querySelector('[data-nav-icon]');
+    const label = toggle ? toggle.querySelector('[data-nav-label]') : null;
+    const icon = toggle ? toggle.querySelector('[data-nav-icon]') : null;
     if (!toggle || !menu) return;
     function updateState(isExpanded) {
       toggle.setAttribute('aria-expanded', String(isExpanded));
       if (label) label.textContent = isExpanded ? 'Close' : 'Menu';
-      if (icon) icon.textContent = isExpanded ? '×' : '☰';
+      if (icon) icon.innerHTML = isExpanded ? '&#10005;' : '&#9776;';
       toggle.setAttribute('aria-label', isExpanded ? 'Close navigation' : 'Open navigation');
     }
     toggle.addEventListener('click', () => {
