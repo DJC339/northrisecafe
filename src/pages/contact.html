@@ -63,16 +63,20 @@ contentWrapperClass: ""
 
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="text-xs text-charcoal/70">Demo mode: submissions are disabled, but you can preview the thank-you page.</p>
-      <button id="contact-demo-submit" type="button" class="inline-flex items-center justify-center rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-espresso/90 shadow-lg shadow-espresso/20">
+      <a
+        id="contact-demo-submit"
+        href="./thanks/"
+        class="inline-flex items-center justify-center rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-espresso/90 shadow-lg shadow-espresso/20"
+        role="button"
+      >
         Preview thank you
-      </button>
+      </a>
     </div>
   </form>
 </section>
 
 <script>
   (() => {
-    const button = document.getElementById('contact-demo-submit');
     const form = document.querySelector('form[name="contact"]');
 
     function setError(input, message) {
@@ -145,16 +149,6 @@ contentWrapperClass: ""
       });
       form.querySelectorAll('input, textarea').forEach((field) => {
         field.addEventListener('input', () => setError(field, ''));
-      });
-    }
-
-    if (button) {
-      button.addEventListener('click', (event) => {
-        event.preventDefault();
-        const thanksPath = form?.getAttribute('action') || './thanks/';
-        const baseHref = window.location.href.endsWith('/') ? window.location.href : `${window.location.href}/`;
-        const destination = new URL(thanksPath, baseHref);
-        window.location.href = destination.toString();
       });
     }
   })();
