@@ -21,13 +21,25 @@ contentWrapperClass: ""
     </div>
     <div class="relative">
       <div class="overflow-hidden rounded-3xl border border-espresso/30 bg-gradient-to-br from-espresso via-sage to-butter">
-        <img
-          src="/assets/images/NorthRiseCafe.png"
-          alt="North Rise Cafe interior and bar"
-          class="h-full w-full min-h-[280px] object-cover"
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/assets/images/NorthRiseCafe-384.webp 384w, /assets/images/NorthRiseCafe-640.webp 640w, /assets/images/NorthRiseCafe-1024.webp 1024w"
+            sizes="100vw"
+          />
+          <img
+            src="/assets/images/NorthRiseCafe-384.jpeg"
+            srcset="/assets/images/NorthRiseCafe-384.jpeg 384w, /assets/images/NorthRiseCafe-640.jpeg 640w, /assets/images/NorthRiseCafe-1024.jpeg 1024w"
+            sizes="100vw"
+            alt="North Rise Cafe interior and bar"
+            class="h-full w-full min-h-[280px] object-cover"
+            width="384"
+            height="576"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
     </div>
   </div>

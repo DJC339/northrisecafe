@@ -105,6 +105,22 @@ module.exports = function (eleventyConfig) {
     } catch (e) {
       // If source is missing, skip silently; user can replace later
     }
+
+    const heroSource = path.join("src", "assets", "images", "NorthRiseCafe.png");
+    try {
+      await Image(heroSource, {
+        widths: [384, 640, 1024],
+        formats: ["webp", "jpeg"],
+        urlPath: "/assets/images/",
+        outputDir: path.join("_site", "assets", "images"),
+        filenameFormat: function (id, source, width, format) {
+          const name = path.basename(source, path.extname(source));
+          return `${name}-${width}.${format}`;
+        },
+      });
+    } catch (e) {
+      // If source is missing, skip silently; homepage fallback image remains in source
+    }
   });
 
   // Helpers

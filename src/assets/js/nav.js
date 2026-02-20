@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.setAttribute('aria-expanded', String(isOpen));
     menu.setAttribute('aria-hidden', String(!isOpen));
     if (label) label.textContent = isOpen ? 'Close' : 'Menu';
-    if (icon) icon.textContent = isOpen ? '✕' : '☰';
+    if (icon) icon.textContent = isOpen ? '\u2715' : '\u2630';
   }
 
   function openMenu() {
@@ -49,3 +49,4 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize state
   updateState(false);
 });
+

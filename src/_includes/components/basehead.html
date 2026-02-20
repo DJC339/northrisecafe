@@ -4,6 +4,16 @@
 <meta name="description" content="{{ description or site.description }}" />
 {% if noindex %}<meta name="robots" content="noindex" />{% endif %}
 <link rel="stylesheet" href="/assets/css/main.css" />
+{% if page and page.url == "/" %}
+  <link
+    rel="preload"
+    as="image"
+    href="/assets/images/NorthRiseCafe-384.webp"
+    imagesrcset="/assets/images/NorthRiseCafe-384.webp 384w, /assets/images/NorthRiseCafe-640.webp 640w, /assets/images/NorthRiseCafe-1024.webp 1024w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+{% endif %}
 
 {# Canonical URL #}
 {% if site.url and page and page.url %}
