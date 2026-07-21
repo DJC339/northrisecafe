@@ -45,6 +45,28 @@
   .skip-link {
     @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:px-4 focus:py-2 focus:bg-butter focus:text-espresso focus:rounded-md focus:ring-2 focus:ring-espresso;
   }
+
+  .hero-media {
+    container-type: inline-size;
+  }
+
+  .hero-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 145%;
+    transform: translate(-50%, -50%) rotate(-55deg);
+    color: rgb(107 114 128 / 0.2);
+    font-size: 30cqi;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    text-shadow: 0 1px 2px rgb(255 255 255 / 0.35);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
