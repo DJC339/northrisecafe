@@ -48,24 +48,27 @@
 
   .hero-media {
     container-type: inline-size;
+    isolation: isolate;
   }
 
   .hero-watermark {
     position: absolute;
     top: 50%;
     left: 50%;
+    z-index: 10;
     width: 145%;
     transform: translate(-50%, -50%) rotate(-55deg);
-    color: rgb(107 114 128 / 0.2);
-    font-size: 30cqi;
-    font-weight: 700;
+    color: rgb(255 255 255 / 0.62);
+    font-size: clamp(4.5rem, 13vw, 10rem);
+    font-size: clamp(4.5rem, 30cqi, 10rem);
+    font-weight: 800;
     line-height: 1;
     letter-spacing: 0.12em;
     text-align: center;
     white-space: nowrap;
     pointer-events: none;
     user-select: none;
-    text-shadow: 0 1px 2px rgb(255 255 255 / 0.35);
+    text-shadow: 0 2px 8px rgb(0 0 0 / 0.45);
   }
 }
 

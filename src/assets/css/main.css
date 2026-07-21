@@ -1219,6 +1219,33 @@ h1,
   --tw-ring-color: rgb(75 46 43 / var(--tw-ring-opacity));
 }
 
+.hero-media {
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.hero-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  width: 145%;
+  transform: translate(-50%, -50%) rotate(-55deg);
+  color: rgb(255 255 255 / 0.62);
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  font-size: clamp(4.5rem, 30cqi, 10rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.45);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
