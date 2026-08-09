@@ -9,7 +9,7 @@ contentWrapperClass: ""
   <div class="space-y-3">
     <p class="text-xs uppercase tracking-[0.3em] text-charcoal/60">Gallery</p>
     <h1 class="font-heading text-3xl font-semibold text-espresso">Moments from the bar and bakery</h1>
-    <p class="max-w-3xl text-charcoal/80">WebP placeholders for beans, drinks, pastry cases, and the team. Replace with your photos and keep the alt text descriptive for accessibility.</p>
+    <p class="max-w-3xl text-charcoal/80">A glimpse of the craft, community, and cozy corners that make North Rise feel like home.</p>
   </div>
 
   <div class="columns-1 sm:columns-2 lg:columns-3 gap-4" aria-label="Cafe gallery">
@@ -19,11 +19,12 @@ contentWrapperClass: ""
         class="mb-4 block w-full overflow-hidden rounded-2xl border border-espresso/20 bg-cream shadow-lg shadow-espresso/10"
         data-gallery-item
         data-index="{{ loop.index0 }}"
+        data-full="{{ item.full }}"
         aria-label="{{ item.alt }}"
       >
         <img
           src="{{ item.src }}"
-          srcset="{{ item.src }} 1200w"
+          srcset="{{ item.srcset }}"
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           alt="{{ item.alt }}"
           width="1200"
@@ -69,7 +70,7 @@ contentWrapperClass: ""
       current = index;
       const target = items[current]?.querySelector('img');
       if (!target) return;
-      img.src = target.src;
+      img.src = items[current].dataset.full || target.currentSrc || target.src;
       img.alt = target.alt || '';
       caption.textContent = target.alt || '';
       lightbox.classList.remove('hidden');
